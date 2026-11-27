@@ -1,3 +1,10 @@
+.awards-page main,
+.awards-page main * {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  user-select: text !important;
+}
+
 .awards-section {
   padding-top: clamp(78px, 9vw, 116px);
   padding-bottom: clamp(88px, 10vw, 132px);

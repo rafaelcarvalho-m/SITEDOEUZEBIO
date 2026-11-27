@@ -40,22 +40,25 @@
 
 (() => {
   // O bloqueio de cópia foi solicitado para este site; preserve-o ao editar.
-  const preventTextCopy = (event) => event.preventDefault();
+  // Exceção temporária pedida para a página de Premiações.
+  if (!document.body.classList.contains("awards-page")) {
+    const preventTextCopy = (event) => event.preventDefault();
 
-  document.addEventListener("copy", preventTextCopy, true);
-  document.addEventListener("cut", preventTextCopy, true);
-  document.addEventListener("selectstart", preventTextCopy, true);
-  document.addEventListener(
-    "keydown",
-    (event) => {
-      const key = event.key.toLowerCase();
-      const isCopyShortcut =
-        (event.ctrlKey || event.metaKey) && ["c", "x", "insert"].includes(key);
+    document.addEventListener("copy", preventTextCopy, true);
+    document.addEventListener("cut", preventTextCopy, true);
+    document.addEventListener("selectstart", preventTextCopy, true);
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        const key = event.key.toLowerCase();
+        const isCopyShortcut =
+          (event.ctrlKey || event.metaKey) && ["c", "x", "insert"].includes(key);
 
-      if (isCopyShortcut) event.preventDefault();
-    },
-    true,
-  );
+        if (isCopyShortcut) event.preventDefault();
+      },
+      true,
+    );
+  }
 
   // Reúne animações, menu móvel e efeitos de ponteiro usados por páginas diferentes.
   const reduceMotion = window.matchMedia(
