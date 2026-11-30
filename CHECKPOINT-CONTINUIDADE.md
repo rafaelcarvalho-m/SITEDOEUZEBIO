@@ -1,17 +1,17 @@
 # Checkpoint de continuidade — Site do Colégio Estadual Euzébio da Mota
 
-Data do checkpoint: 20 de outubro de 2026
+Data do checkpoint: 30 de novembro de 2026
 Projeto: `SITEDOEUZEBIO`  
 Diretório absoluto: `C:\Users\rafae\OneDrive\Desktop\SITEDOEUZEBIO`
 
 ## Regra essencial de continuidade
 
-Durante cada sessão de trabalho neste projeto, registre no checkpoint as decisões, alterações, arquivos afetados, verificações e pendências conforme o trabalho avançar; não espere a sessão terminar. Atualize também esta regra sempre que necessário para que qualquer outra IA que leia o checkpoint saiba que deve documentar o progresso enquanto trabalha. Para a sessão de 7 de novembro de 2026, toda atividade realizada deve ser anotada aqui.
+Durante cada sessão de trabalho neste projeto, registre no checkpoint as decisões, alterações, arquivos afetados, verificações e pendências conforme o trabalho avançar; não espere a sessão terminar. Atualize também esta regra sempre que necessário para que qualquer outra IA que leia o checkpoint saiba que deve documentar o progresso enquanto trabalha.
 
-## Para revisar depois — auditoria final de 9 de novembro de 2026
+## Auditoria final de 9 de novembro de 2026 — atualização em 30 de novembro
 
-- **Domínio público confirmado pelo usuário:** o endereço usado é o domínio gratuito do Vercel (`https://sitedoeuzebio.vercel.app/`). `canonical`, `og:url`, `sitemap.xml` e `robots.txt` ainda apontam para `rafaelcarvalho-m.github.io/SITEDOEUZEBIO` e precisam ser alinhados ao Vercel.
-- **Seleção de texto:** o bloqueio global de seleção/cópia continua ativo por pedido anterior. Ele dificulta selecionar trechos e pode prejudicar a acessibilidade; decidir se deve ser removido ou mantido.
+- **Domínio público confirmado pelo usuário:** `https://sitedoeuzebio.vercel.app/`. Em 30 de novembro de 2026, os endereços `canonical`, `og:url`, imagens de compartilhamento, `sitemap.xml` e `robots.txt` foram alinhados ao Vercel. O remoto Git continua no GitHub como origem do código.
+- **Seleção de texto:** o bloqueio global de seleção e cópia foi reinstaurado em Premiações em 30 de novembro de 2026.
 - **Conferência pública:** o site Vercel e os destinos externos não puderam ser acessados durante a auditoria. Conferir a versão publicada e os links externos quando a rede estiver disponível.
 
 As verificações locais e as correções desta auditoria estão registradas no final do documento, na seção “Auditoria final — início e inventário”.
@@ -30,7 +30,7 @@ O objetivo visual estabelecido é manter todas as páginas coerentes com o `inde
 - comportamento responsivo;
 - ausência de blocos “Última atualização”.
 
-Estado atual: não há tarefa ativa incompleta. A página de Eventos mantém categoria e ano nos dados/filtros, mas oculta visualmente as etiquetas de categoria; o lightbox oferece zoom ampliado e rolagem horizontal. A página de AEE apresenta a definição do serviço, sua diferença em relação a apoios escolares e referências legais oficiais. A foto do laboratório de informática foi removida do cadastro compartilhado da Galeria e substituída pela foto do teclado nas outras ocorrências. O card Alimentos de Ensino Técnico também usa a foto do teclado, após ter ficado temporariamente sem imagem. A seleção e a cópia de texto estão bloqueadas globalmente por CSS e JavaScript. A Pesquisa de opinião foi encerrada em 7 de novembro de 2026; o botão, o link externo e os recursos de posicionamento associados foram removidos.
+Estado atual: o domínio público configurado no código é o Vercel. A página de Premiações tem a categoria “Trabalhos dos alunos”, alimentada por `dados/premiacoes.js` e com PDFs armazenados em `premiacoes/trabalhos-realizados/`; seleção e cópia permanecem bloqueadas globalmente, inclusive nessa página. A página de Eventos mantém categoria e ano nos dados/filtros, mas oculta visualmente as etiquetas de categoria; o lightbox oferece zoom ampliado e rolagem horizontal. A página de AEE apresenta a definição do serviço, sua diferença em relação a apoios escolares e referências legais oficiais. A Pesquisa de opinião foi encerrada em 7 de novembro de 2026; o botão, o link externo e os recursos de posicionamento associados foram removidos.
 
 ## 2. Contexto importante
 
@@ -2280,7 +2280,7 @@ Data: 9 de novembro de 2026
 
 ### Pendências identificadas
 
-- O usuário confirmou que usa o domínio gratuito do Vercel: `https://sitedoeuzebio.vercel.app/`. `canonical`, `og:url`, `sitemap.xml` e `robots.txt` ainda usam `rafaelcarvalho-m.github.io/SITEDOEUZEBIO`; falta alinhar esses endereços ao domínio Vercel.
+- Resolvido em 30 de novembro de 2026: os endereços de publicação nas páginas, imagens de compartilhamento, `sitemap.xml` e `robots.txt` foram alinhados ao domínio Vercel informado pelo usuário. O remoto GitHub segue como origem do código.
 - O bloqueio global de seleção/cópia continua em funcionamento por decisão anterior registrada no checkpoint. Ele reduz a acessibilidade e impede selecionar trechos de leitura; foi preservado conforme a orientação de não remover uma funcionalidade vigente.
 - A comparação com a versão publicada e a verificação online dos perfis sociais não foram possíveis por falta de acesso externo nesta execução. Os destinos locais conferem com as URLs indicadas pelo usuário.
 
@@ -2839,3 +2839,13 @@ Data: 13 de novembro de 2026
 - Nas edições anteriores, o parâmetro foi de 18 px nas fotos JPEG. Para PNGs pequenos, foram usados blocos menores proporcionais à resolução: 12 px nos PNGs 737×328 e 556×405; 10 px no PNG 192×362; 9 px no PNG 173×383; 8 px no PNG 187×232; e 18 px no PNG 478×388. Manter essa adaptação proporcional se esses arquivos voltarem a ser editados.
 - Preservar enquadramento, dimensões, resolução e caminhos dos arquivos; ajustar a seleção individualmente a cada rosto e conferir visualmente se nenhuma parte identificável ficou descoberta. Não aplicar o efeito a certificados, troféus, materiais ou ao restante da cena.
 - Estado atual: em 27/11/2026, as 16 imagens de premiações foram restauradas dos originais sem desfoque, conforme pedido posterior do usuário. O método e a referência acima ficam registrados para uma futura edição quando solicitada; não significam que as imagens estejam atualmente pixelizadas.
+
+## Domínio Vercel e trabalhos dos alunos — 30 de novembro de 2026
+
+- Alinhados ao domínio `https://sitedoeuzebio.vercel.app/` os metadados `canonical`, `og:url`, `og:image` e `twitter:image` de todas as páginas que ainda usavam `rafaelcarvalho-m.github.io/SITEDOEUZEBIO`. `robots.txt` e os 24 endereços publicados em `sitemap.xml` também foram atualizados; as datas `lastmod` passaram para 30/11/2026. O remoto Git permanece no GitHub como origem do código.
+- Em Premiações, removida a exceção temporária de cópia e seleção. `comum.js` volta a bloquear cópia, recorte, seleção e atalhos nas páginas, inclusive em Premiações; removida a sobrescrita de `user-select` em `premiacoes.css`.
+- Criada a categoria de filtro “Trabalhos dos alunos”. O manifesto “Bullying e a falta de respeito nas escolas” foi cadastrado como trabalho do Projeto Integrado de Literatura e Sociedade, com as disciplinas de Filosofia, Literatura e Sociologia e as professoras Katia, Maria Rosa e Regina. O PDF é aberto pelo botão “Ler o manifesto (PDF)”. Como não foi informado o ano da atividade, ele não foi inventado e o filtro de ano não ganhou uma opção indevida.
+- Centralizados os rótulos de pesquisa e filtros em Premiações e aumentados os espaços verticais entre a busca, Categoria e Ano. Atualizados os parâmetros de cache dos arquivos da página.
+- Criado `premiacoes/trabalhos-realizados/LEIA-ME.md` com instruções para cadastrar futuros documentos sem atribuir ano ou autoria não confirmados. O guia de manutenção agora informa que o domínio público é Vercel e que o GitHub permanece como repositório do código.
+- Arquivos afetados: metadados de 26 páginas HTML, `robots.txt`, `sitemap.xml`, `comum.js`, `premiacoes.html`, `premiacoes.css`, `premiacoes.js`, `dados/premiacoes.js`, `GUIA_DE_MANUTENCAO.md`, este checkpoint e a pasta `premiacoes/trabalhos-realizados/` (PDF e instruções).
+- Publicação Vercel: o repositório não contém configuração local do Vercel; a publicação deve seguir pela conexão do projeto Vercel com a branch `main` do GitHub. A atualização está sendo preparada para envio.

@@ -208,6 +208,20 @@ window.SchoolAwards = Object.freeze({
         },
       ],
     },
+    {
+      event: "Projeto Integrado de Literatura e Sociedade",
+      category: "Projeto interdisciplinar",
+      filterCategory: "student-works",
+      description:
+        "Atividade desenvolvida em conjunto pelas disciplinas de Filosofia, Literatura e Sociologia, com as professoras Katia, Maria Rosa e Regina.",
+      works: [
+        {
+          title: "Manifesto: Bullying e a falta de respeito nas escolas",
+          document: "premiacoes/trabalhos-realizados/MANIFESTO%20BULLYING%20E%20A%20FALTA%20DE%20RESPEITO%20NAS%20ESCOLAS.pdf",
+          documentLabel: "Ler o manifesto (PDF)",
+        },
+      ],
+    },
   ],
   reportages: [],
 });

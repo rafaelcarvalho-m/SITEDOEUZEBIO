@@ -39,15 +39,21 @@
 
   const yearGroups = new Map();
   events.forEach((event, eventIndex) => {
-    const year = String(event.year || "Ano não informado");
-    let yearGroup = yearGroups.get(year);
+    const year = event.year ? String(event.year) : "";
+    const groupKey = year || `category:${event.filterCategory || "other"}`;
+    let yearGroup = yearGroups.get(groupKey);
     if (!yearGroup) {
       yearGroup = document.createElement("section");
       yearGroup.className = "award-year-group";
       yearGroup.dataset.year = year;
       const yearHeading = document.createElement("div");
       yearHeading.className = "award-year-heading";
-      addText(yearHeading, "h2", "", year);
+      addText(
+        yearHeading,
+        "h2",
+        "",
+        year || (event.filterCategory === "student-works" ? "Trabalhos dos alunos" : "Ano não informado"),
+      );
       const rule = document.createElement("span");
       rule.setAttribute("aria-hidden", "true");
       yearHeading.append(rule);
@@ -55,7 +61,7 @@
       const yearEvents = document.createElement("div");
       yearEvents.className = "award-year-events";
       yearGroup.append(yearEvents);
-      yearGroups.set(year, yearGroup);
+      yearGroups.set(groupKey, yearGroup);
       grid.append(yearGroup);
     }
     const article = document.createElement("article");
@@ -65,7 +71,7 @@
     heading.className = "award-card-heading";
     const meta = document.createElement("div");
     meta.className = "award-card-meta";
-    addText(meta, "span", "", String(event.year));
+    if (event.year) addText(meta, "span", "", String(event.year));
     addText(meta, "span", "", event.category);
     heading.append(meta);
     addText(heading, "h2", "", event.event);
@@ -79,7 +85,7 @@
     works.className = "award-work-list";
     event.works.forEach((work) => {
       const card = document.createElement("article");
-      card.className = `award-work${work.award ? " award-work-recognized" : ""}`;
+      card.className = `award-work${work.award ? " award-work-recognized" : ""}${work.document ? " award-work-document" : ""}`;
       card.dataset.lightboxGroup = `event-${eventIndex}`;
       const copy = document.createElement("div");
       copy.className = "award-work-copy";
@@ -167,13 +173,28 @@
         addText(figure, "figcaption", "", photo.caption || caption || "");
         return figure;
       };
-      card.append(addPhoto({
-        image: work.image,
-        alt: work.imageAlt,
-        width: work.imageWidth,
-        height: work.imageHeight,
-        caption: work.caption || work.title,
-      }));
+      if (work.image) {
+        card.append(addPhoto({
+          image: work.image,
+          alt: work.imageAlt,
+          width: work.imageWidth,
+          height: work.imageHeight,
+          caption: work.caption || work.title,
+        }));
+      }
+      if (work.document) {
+        const documentLink = document.createElement("a");
+        documentLink.className = "award-document-link";
+        documentLink.href = work.document;
+        documentLink.target = "_blank";
+        documentLink.rel = "noopener noreferrer";
+        documentLink.append(document.createTextNode(work.documentLabel || "Abrir documento (PDF)"));
+        const documentIcon = document.createElement("i");
+        documentIcon.className = "fa-solid fa-file-pdf";
+        documentIcon.setAttribute("aria-hidden", "true");
+        documentLink.append(documentIcon);
+        copy.append(documentLink);
+      }
       if (work.prizeImage) {
         const prizePhotoSection = document.createElement("section");
         prizePhotoSection.className = "award-extra-photo";
@@ -242,14 +263,18 @@
   const count = document.querySelector("[data-awards-count]");
   const emptyState = document.querySelector("[data-awards-empty]");
   const categories = [
-    { id: "all", label: "Todos os prêmios" },
+    { id: "all", label: "Todos os registros" },
     { id: "friends", label: "Friends of Science" },
     { id: "little-scientists", label: "Little Scientists" },
+    { id: "student-works", label: "Trabalhos dos alunos" },
     { id: "reportages", label: "Reportagens" },
   ];
   const years = [
     { id: "all", label: "Todos os anos" },
-    ...[...new Set([...events, ...reportages].map((item) => String(item.year)).filter(Boolean))]
+    ...[...new Set([...events, ...reportages]
+      .map((item) => item.year)
+      .filter((year) => year !== undefined && year !== null && String(year).trim())
+      .map(String))]
       .sort((first, second) => Number(second) - Number(first))
       .map((year) => ({ id: year, label: year })),
   ];
@@ -310,9 +335,14 @@
     grid.querySelectorAll(".award-year-group").forEach((group) => {
       group.hidden = !group.querySelector(".award-event:not([hidden])");
     });
-    const itemLabel = showingReportages
-      ? (visibleItems === 1 ? "reportagem" : "reportagens")
-      : (visibleItems === 1 ? "evento" : "eventos");
+    const itemType = showingReportages
+      ? "reportagem"
+      : activeCategory === "student-works"
+        ? "trabalho"
+        : activeCategory === "all"
+          ? "registro"
+          : "evento";
+    const itemLabel = visibleItems === 1 ? itemType : `${itemType}s`;
     if (count) count.textContent = `${visibleItems} ${itemLabel}`;
     if (emptyState) emptyState.hidden = visibleItems > 0;
   };

@@ -7,10 +7,10 @@ de compilação, framework ou pacote npm.
 
 ## A. Visão geral
 
-O site tem 22 páginas HTML independentes. Cada página contém seu próprio texto e
-estrutura; CSS define a aparência, e JavaScript acrescenta os recursos
-interativos. A hospedagem indicada pelo repositório e pelo sitemap é GitHub
-Pages.
+O site tem 26 páginas HTML independentes. Cada página contém seu próprio texto
+e estrutura; CSS define a aparência, e JavaScript acrescenta os recursos
+interativos. O endereço público configurado é o Vercel
+(`https://sitedoeuzebio.vercel.app/`); o repositório GitHub guarda o código-fonte.
 
 ### Arquivos principais
 
@@ -270,13 +270,13 @@ logo sem atualizar os caminhos correspondentes.
 
 ### Publicação
 
-O repositório tem remoto GitHub e os arquivos `robots.txt` e `sitemap.xml`
-apontam para GitHub Pages. Não há workflow de publicação em `.github/` nem
-configuração de build neste projeto. Antes da primeira publicação por uma nova
-pessoa, confirme em **Settings → Pages** qual branch e pasta estão configuradas.
-Se o Pages estiver configurado para publicar a raiz da branch `main`, a
-publicação ocorre depois de enviar as alterações para essa branch; não existe
-um comando de deploy próprio neste repositório.
+O repositório tem remoto GitHub, enquanto `robots.txt`, `sitemap.xml` e os
+metadados das páginas apontam para o domínio público do Vercel. Não há workflow
+de publicação em `.github/`, configuração de build ou configuração local do
+Vercel neste projeto. Se o projeto Vercel estiver conectado à branch `main` do
+GitHub, enviar alterações para essa branch inicia a publicação. Confirme a
+conexão nas configurações do projeto Vercel caso a publicação automática não
+ocorra; não use as configurações do GitHub Pages para publicar o domínio atual.
 
 Procedimento recomendado:
 
