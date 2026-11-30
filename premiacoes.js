@@ -183,17 +183,40 @@
         }));
       }
       if (work.document) {
-        const documentLink = document.createElement("a");
-        documentLink.className = "award-document-link";
-        documentLink.href = work.document;
-        documentLink.target = "_blank";
-        documentLink.rel = "noopener noreferrer";
-        documentLink.append(document.createTextNode(work.documentLabel || "Abrir documento (PDF)"));
-        const documentIcon = document.createElement("i");
-        documentIcon.className = "fa-solid fa-file-pdf";
-        documentIcon.setAttribute("aria-hidden", "true");
-        documentLink.append(documentIcon);
-        copy.append(documentLink);
+        const actions = document.createElement("div");
+        actions.className = "award-document-actions";
+
+        const openLink = document.createElement("a");
+        openLink.className = "button";
+        openLink.href = work.document;
+        openLink.target = "_blank";
+        openLink.rel = "noopener noreferrer";
+        openLink.setAttribute("aria-label", `Abrir ${work.title} em nova aba`);
+        const openIcon = document.createElement("i");
+        openIcon.className = "fa-solid fa-arrow-up-right-from-square";
+        openIcon.setAttribute("aria-hidden", "true");
+        openLink.append(openIcon, document.createTextNode(" Abrir em nova aba"));
+
+        const downloadLink = document.createElement("a");
+        downloadLink.className = "button button-outline";
+        downloadLink.href = work.document;
+        downloadLink.download = decodeURIComponent(work.document.split("/").pop());
+        const downloadIcon = document.createElement("i");
+        downloadIcon.className = "fa-solid fa-download";
+        downloadIcon.setAttribute("aria-hidden", "true");
+        downloadLink.append(downloadIcon, document.createTextNode(" Baixar PDF"));
+
+        actions.append(openLink, downloadLink);
+        copy.append(actions);
+
+        const viewer = document.createElement("div");
+        viewer.className = "award-document-viewer";
+        const iframe = document.createElement("iframe");
+        iframe.src = work.document;
+        iframe.loading = "lazy";
+        iframe.title = `Pré-visualização do documento: ${work.title}`;
+        viewer.append(iframe);
+        card.append(viewer);
       }
       if (work.prizeImage) {
         const prizePhotoSection = document.createElement("section");

@@ -2849,3 +2849,11 @@ Data: 13 de novembro de 2026
 - Criado `premiacoes/trabalhos-realizados/LEIA-ME.md` com instruções para cadastrar futuros documentos sem atribuir ano ou autoria não confirmados. O guia de manutenção agora informa que o domínio público é Vercel e que o GitHub permanece como repositório do código.
 - Arquivos afetados: metadados de 26 páginas HTML, `robots.txt`, `sitemap.xml`, `comum.js`, `premiacoes.html`, `premiacoes.css`, `premiacoes.js`, `dados/premiacoes.js`, `GUIA_DE_MANUTENCAO.md`, este checkpoint e a pasta `premiacoes/trabalhos-realizados/` (PDF e instruções).
 - Publicação Vercel: o commit `270ec12` foi enviado à branch `main` do GitHub. As consultas ao domínio público retornaram HTTP 200 para Home, Premiações, `robots.txt` e o PDF, confirmando que a publicação e o novo arquivo estão acessíveis. O repositório não contém configuração local do Vercel; o deploy é acionado pela conexão do projeto com a branch `main`.
+
+## Pré-visualização incorporada do manifesto — 30 de novembro de 2026
+
+- A pedido do usuário, a entrada do manifesto em Premiações agora segue o padrão de PPP/RE e do Calendário Escolar: pré-visualização do PDF na própria página, botão para abrir em nova guia e botão para baixar.
+- O iframe recebe título acessível com o nome do trabalho, carrega sob demanda e mantém o nome original do arquivo na ação de download. A prévia ocupa toda a largura do cartão e tem altura responsiva.
+- Atualizados os estilos dos controles e a versão de cache de `premiacoes.css` e `premiacoes.js`. O guia da pasta de trabalhos também descreve a pré-visualização e as duas ações.
+- Arquivos alterados: `premiacoes.js`, `premiacoes.css`, `premiacoes.html`, `dados/premiacoes.js`, `premiacoes/trabalhos-realizados/LEIA-ME.md` e este checkpoint.
+- Estado da publicação: implementação pronta no repositório local; falta enviar a alteração para `main` e confirmar a atualização no Vercel.
