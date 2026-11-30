@@ -207,7 +207,6 @@
         downloadLink.append(downloadIcon, document.createTextNode(" Baixar PDF"));
 
         actions.append(openLink, downloadLink);
-        copy.append(actions);
 
         const viewer = document.createElement("div");
         viewer.className = "award-document-viewer";
@@ -216,7 +215,7 @@
         iframe.loading = "lazy";
         iframe.title = `Pré-visualização do documento: ${work.title}`;
         viewer.append(iframe);
-        card.append(viewer);
+        card.append(viewer, actions);
       }
       if (work.prizeImage) {
         const prizePhotoSection = document.createElement("section");

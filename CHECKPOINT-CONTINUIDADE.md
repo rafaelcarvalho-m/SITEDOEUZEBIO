@@ -2862,3 +2862,8 @@ Data: 13 de novembro de 2026
 
 - A pedido do usuário, a prévia incorporada do PDF foi limitada a 640 px e centralizada dentro do cartão, aproximando-se da largura dos cartões do PPP e do RE. Em telas menores, a largura continua fluida.
 - Atualizada a versão de cache de `premiacoes.css` em `premiacoes.html`. Arquivos alterados: `premiacoes.css`, `premiacoes.html` e este checkpoint.
+
+## Controles do PDF abaixo da prévia — 30 de novembro de 2026
+
+- A pedido do usuário, os controles “Abrir em nova aba” e “Baixar PDF” foram movidos para depois do iframe e alinhados lado a lado, centralizados em relação à prévia. Em telas estreitas, podem quebrar linha quando necessário.
+- Atualizadas as versões de cache de `premiacoes.css` e `premiacoes.js` em `premiacoes.html`.

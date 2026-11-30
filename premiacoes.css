@@ -233,11 +233,13 @@
 }
 
 .award-document-actions {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
+  width: min(100%, 640px);
   gap: 10px;
-  margin-top: 18px;
-  margin-bottom: 12px;
+  margin: 14px auto 0;
 }
 
 .award-document-actions .button {
@@ -901,15 +903,6 @@
 }
 
 @media (max-width: 480px) {
-  .award-document-actions {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  .award-document-actions .button {
-    width: 100%;
-  }
-
   .award-document-viewer iframe {
     height: clamp(280px, 42svh, 340px);
   }
