@@ -2856,4 +2856,4 @@ Data: 13 de novembro de 2026
 - O iframe recebe título acessível com o nome do trabalho, carrega sob demanda e mantém o nome original do arquivo na ação de download. A prévia ocupa toda a largura do cartão e tem altura responsiva.
 - Atualizados os estilos dos controles e a versão de cache de `premiacoes.css` e `premiacoes.js`. O guia da pasta de trabalhos também descreve a pré-visualização e as duas ações.
 - Arquivos alterados: `premiacoes.js`, `premiacoes.css`, `premiacoes.html`, `dados/premiacoes.js`, `premiacoes/trabalhos-realizados/LEIA-ME.md` e este checkpoint.
-- Estado da publicação: implementação pronta no repositório local; falta enviar a alteração para `main` e confirmar a atualização no Vercel.
+- Estado da publicação: o commit `5972504` foi enviado à branch `main`. A página publicada no Vercel já carrega o CSS e o JavaScript atualizados com o iframe e as ações “Abrir em nova aba” e “Baixar PDF”.
