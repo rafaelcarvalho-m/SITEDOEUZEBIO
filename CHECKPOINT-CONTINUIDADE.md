@@ -2857,3 +2857,8 @@ Data: 13 de novembro de 2026
 - Atualizados os estilos dos controles e a versão de cache de `premiacoes.css` e `premiacoes.js`. O guia da pasta de trabalhos também descreve a pré-visualização e as duas ações.
 - Arquivos alterados: `premiacoes.js`, `premiacoes.css`, `premiacoes.html`, `dados/premiacoes.js`, `premiacoes/trabalhos-realizados/LEIA-ME.md` e este checkpoint.
 - Estado da publicação: o commit `5972504` foi enviado à branch `main`. A página publicada no Vercel já carrega o CSS e o JavaScript atualizados com o iframe e as ações “Abrir em nova aba” e “Baixar PDF”.
+
+## Largura da prévia do manifesto — 30 de novembro de 2026
+
+- A pedido do usuário, a prévia incorporada do PDF foi limitada a 640 px e centralizada dentro do cartão, aproximando-se da largura dos cartões do PPP e do RE. Em telas menores, a largura continua fluida.
+- Atualizada a versão de cache de `premiacoes.css` em `premiacoes.html`. Arquivos alterados: `premiacoes.css`, `premiacoes.html` e este checkpoint.

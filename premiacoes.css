@@ -265,6 +265,8 @@
 
 .award-document-viewer {
   grid-column: 1 / -1;
+  width: min(100%, 640px);
+  justify-self: center;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 6px;
