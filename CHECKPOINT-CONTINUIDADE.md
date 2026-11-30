@@ -2872,3 +2872,8 @@ Data: 13 de novembro de 2026
 
 - Reduzido para 8 px o espaço vertical do cartão do manifesto e removida a margem adicional dos botões. Eles permanecem centralizados e lado a lado logo abaixo do visualizador.
 - Atualizada a versão de cache da folha `premiacoes.css` em `premiacoes.html`.
+
+## Borda e hover do botão de abertura do PDF — 30 de novembro de 2026
+
+- O botão “Abrir em nova aba” passou a usar a mesma classe contornada do botão “Baixar PDF”, compartilhando a borda visível e o hover laranja.
+- Atualizada a versão de cache de `premiacoes.js` em `premiacoes.html`.

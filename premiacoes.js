@@ -187,7 +187,7 @@
         actions.className = "award-document-actions";
 
         const openLink = document.createElement("a");
-        openLink.className = "button";
+        openLink.className = "button button-outline";
         openLink.href = work.document;
         openLink.target = "_blank";
         openLink.rel = "noopener noreferrer";
