@@ -230,6 +230,7 @@
 
 .award-work-document {
   grid-template-columns: minmax(0, 1fr);
+  row-gap: 8px;
 }
 
 .award-document-actions {
@@ -239,7 +240,7 @@
   justify-content: center;
   width: min(100%, 640px);
   gap: 10px;
-  margin: 14px auto 0;
+  margin: 0 auto;
 }
 
 .award-document-actions .button {

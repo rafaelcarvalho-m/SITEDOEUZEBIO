@@ -2867,3 +2867,8 @@ Data: 13 de novembro de 2026
 
 - A pedido do usuário, os controles “Abrir em nova aba” e “Baixar PDF” foram movidos para depois do iframe e alinhados lado a lado, centralizados em relação à prévia. Em telas estreitas, podem quebrar linha quando necessário.
 - Atualizadas as versões de cache de `premiacoes.css` e `premiacoes.js` em `premiacoes.html`.
+
+## Redução do espaço entre PDF e controles — 30 de novembro de 2026
+
+- Reduzido para 8 px o espaço vertical do cartão do manifesto e removida a margem adicional dos botões. Eles permanecem centralizados e lado a lado logo abaixo do visualizador.
+- Atualizada a versão de cache da folha `premiacoes.css` em `premiacoes.html`.
