@@ -2877,3 +2877,36 @@ Data: 13 de novembro de 2026
 
 - O botão “Abrir em nova aba” passou a usar a mesma classe contornada do botão “Baixar PDF”, compartilhando a borda visível e o hover laranja.
 - Atualizada a versão de cache de `premiacoes.js` em `premiacoes.html`.
+
+## Auditoria profissional da landing page — 1º de dezembro de 2026
+
+### Início e inventário
+
+- Lidos `CHECKPOINT-CONTINUIDADE.md` e `GUIA_DE_MANUTENCAO.md` antes de qualquer edição de código. O guia recomenda rodar `node ferramentas/validar-site.js` e revisar a Home em desktop e celular.
+- O repositório estava limpo em `main...origin/main` (`git status --short --branch`), portanto não havia alterações locais prévias para preservar. O Git exige marcar o diretório como `safe.directory`; a consulta foi feita somente nesta chamada, sem alterar a configuração global.
+- A landing page é `index.html`; usa `style.css`, `script.js`, `comum.js`, `calendario.js`, dados de eventos/galeria/calendário e imagens em `imgs-home-index/`. O projeto é estático, sem build.
+- A tentativa de consultar `https://sitedoeuzebio.vercel.app/` pela ferramenta web retornou “URL is not accessible via this tool”. A inspeção visual publicada fica pendente de ferramenta de navegação acessível.
+- Auditoria em andamento; até este registro, nenhum HTML/CSS/JS da página foi alterado. Próxima etapa: examinar composição, breakpoints, semântica, recursos e validação local antes de decidir correções.
+
+### Diagnóstico visual e correções planejadas
+
+- Edge headless permitiu capturar a dobra inicial antes da alteração em 360×800, 390×844, 768×1024, 1024×768, 1366×768 e 1440×900. As capturas confirmaram corte horizontal do título “Euzébio da Mota” nos dois celulares; tablet e desktops mantêm o título dentro da largura.
+- A busca inicial sugeriu regras repetidas por causa de trechos de saída sobrepostos; a leitura dos blocos completos confirmou que `.card-grid` tem apenas um `gap` e que os dois breakpoints de 800 px atendem a componentes diferentes. Não será feita limpeza sem necessidade.
+- Na Home, regras acrescentadas ao final de `style.css` estendem os banners de Ensino/Projetos a `100svh`, além de fixarem o mínimo de cada seção principal em quase uma tela cheia. A seção de Programas também impõe `100svh` a um único card; Premiações fixa 58svh. O resultado uniformiza seções com conteúdos distintos e cria altura vazia; a solicitação atual favorece altura natural com respiro variável.
+- Aparência geral preserva fotografia real da escola, paleta institucional, fontes e conteúdo. As caixas/cards têm função de navegação ou agrupamento; não há evidência para redesenho amplo ou remoção de conteúdo. Recursos responsivos de imagens (`srcset`/`sizes`), skip link, foco, `prefers-reduced-motion`, navegação móvel e abas do Tour já existem e serão preservados.
+- Correções planejadas: ajustar o tamanho do título só até 480 px; na Home, trocar os mínimos artificiais por altura natural com padding proporcional, manter o hero principal em tela cheia e dar altura moderada (proporcional à viewport) aos dois banners fotográficos. O alinhamento do título será movido do atributo `style` para a regra CSS do componente.
+- Estado pré-correção: validador passou (26 páginas, 81 fotos, links/dados locais); `node --check` passou para `script.js`, `comum.js` e `calendario.js`; `git diff --check` passou. Os seis screenshots de viewport foram capturados em Edge headless; a revisão visual identificou o corte descrito acima.
+
+### Implementação
+
+- `style.css`: centralização do hero movida para o componente; título menor e com entrelinha mais curta até 480 px; seções principais da Home deixam de impor mínimo de quase uma viewport em telas acima de 600 px; banners de Ensino/Projetos passam a uma altura responsiva de 340–560 px; seção de Premiações passa a altura natural; bloco de Programas ganha padding proporcional em vez de `100svh`.
+- `index.html`: removido o estilo inline de alinhamento do hero e atualizado o parâmetro de cache de `style.css`.
+- A tipografia do hero também foi definida no breakpoint até 800 px: as capturas em 360/390 px foram produzidas pelo Edge em escala que não acionou o limite de 480 px, apesar da largura física solicitada. O limite mais amplo cobre celulares e tablets estreitos.
+
+### Validação e estado final
+
+- Após as alterações: `node ferramentas/validar-site.js` passou (26 páginas; 1 evento cadastrado; 81 fotos; calendário 2026; links e dados locais conferidos). `node --check` passou em `script.js`, `comum.js` e `calendario.js`. `git diff --check` passou, com apenas avisos de conversão LF/CRLF do repositório.
+- A análise estrutural de chaves de `style.css` encontrou 569 aberturas e 569 fechamentos. Não foi possível rodar `Prettier`: o shim `npx.ps1` foi bloqueado pela política de execução do PowerShell e `npx.cmd` não concluiu no tempo disponível; não houve alterações por essa tentativa.
+- Edge capturou a dobra inicial nas seis resoluções antes da edição e confirmou visualmente o defeito no hero móvel. Depois da edição, novas chamadas encaminharam a sessão ao processo Edge já aberto, mantiveram a captura antiga ou falharam sem arquivo; portanto não foi possível confirmar visualmente a captura final nem testar cliques/teclado nessa execução. O CSS final mantém regras específicas para cada breakpoint; conferir a renderização final em navegador continua pendente.
+- A ferramenta web não abriu a versão publicada em `https://sitedoeuzebio.vercel.app/`. A versão online não foi comparada nesta sessão. Nenhuma publicação foi feita.
+- Arquivos modificados nesta auditoria: `index.html`, `style.css` e `CHECKPOINT-CONTINUIDADE.md`. Sem pendências de código identificadas pela validação local; pendem apenas a nova inspeção visual/interativa em navegador funcional e a consulta ao Vercel.

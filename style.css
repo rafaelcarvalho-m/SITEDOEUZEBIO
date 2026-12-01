@@ -272,6 +272,7 @@ p:not(.eyebrow),
   width: min(var(--layout-max), calc(100% - var(--layout-gutter)));
   margin: 0 auto;
   translate: 0 -50%;
+  text-align: center;
 }
 
 .eyebrow {
@@ -1600,8 +1601,8 @@ body.home-page #projetos {
 
 .home-page .home-programs-section.section {
   display: grid;
-  min-block-size: 100svh;
-  padding-block: 0;
+  min-block-size: auto;
+  padding-block: clamp(32px, 5svh, 64px);
   align-content: center;
   scroll-margin-block-start: 0;
 }
@@ -2775,6 +2776,11 @@ footer {
     min-height: 100svh;
   }
 
+  .home-page .hero h1 {
+    font-size: clamp(1.2rem, 5.8vw, 2.5rem);
+    line-height: 1.08;
+  }
+
   .brand img {
     width: 188px;
     max-height: 145px;
@@ -3253,7 +3259,8 @@ footer {
   }
 
   .home-page .hero h1 {
-    font-size: clamp(1.4rem, 6.5vw, 2.1rem);
+    font-size: clamp(1.2rem, 5.8vw, 1.55rem);
+    line-height: 1.08;
   }
 
   .section {
@@ -3451,6 +3458,12 @@ body.about-page .about-hero {
   }
 }
 
+@media (min-width: 601px) {
+  body.home-page {
+    --primary-section-min-block: auto;
+  }
+}
+
 :is(
   body.home-page .about.section,
   body.home-page .calendar-section,
@@ -3521,7 +3534,7 @@ body.home-page #biblioteca + .section-divider {
 }
 
 body.home-page .home-awards.section {
-  min-block-size: clamp(500px, 58svh, 600px);
+  min-block-size: auto;
   padding-block: clamp(42px, 5svh, 60px);
   align-content: center;
   row-gap: clamp(26px, 4svh, 36px);
@@ -3597,9 +3610,11 @@ body.home-page .home-support.section {
 body.home-page .feature-banner,
 body.home-page .education-section,
 body.home-page .projects-section {
-  min-height: 100vh;
-  min-height: 100svh;
   align-content: center;
+}
+
+body.home-page .feature-banner {
+  min-height: clamp(340px, 58svh, 560px);
 }
 
 @media (min-width: 801px) {
